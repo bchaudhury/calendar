@@ -81,22 +81,27 @@ const Calander = () => {
             ))}
             {/* This will create a grid for the days of the month */}
             {daysInMonth.map((date, index) => {
+
                 // Highlight the current date
                 const isToday = date.getDate() === new Date().getDate() && date.getMonth() === new Date().getMonth() && date.getFullYear() === new Date().getFullYear();
                 if (isToday) {
                     return <div key={index} className='today' onClick={showtoday}>{date.getDate()}</div>;
                 }
+
                 // Mark Satuday and Sunday with red colors
                 const isWeekend = date.getDay() === 0 || date.getDay() === 6; // Sunday or Saturday
                 if (isWeekend) {
                     return <div key={index} className='weekend'>{date.getDate()}</div>;
                 }
+
                 // Mark Holidays with red color
                 const isHoliday = Holidays.some(holiday => {
                     const holidayDate = new Date(holiday.date);
                     return date.getDate() === holidayDate.getDate() && date.getMonth() === holidayDate.getMonth() && date.getFullYear() === holidayDate.getFullYear();
                 });
-                if (isHoliday) {
+                
+                // If it's a holiday, display the holiday name
+                if (isHoliday || isWeekend) {
                     return <div key={index} className='holiday'>
                         <div>
                             <div className='holiday__name'>

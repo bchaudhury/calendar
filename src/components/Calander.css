@@ -104,7 +104,6 @@
     opacity: 0.8;
     border-radius: 2px;
     background-color: #bebc96;
-    cursor: pointer;
 }
 
 .calander__dates, .calander__empty__date {
